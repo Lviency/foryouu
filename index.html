@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT'S YOUR DAY — Happy Birthday</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Caveat & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #1a3668;
+      --navy-light: #2b4c8c;
+      --paper-bg: #f7f8fa;
+      --paper-line: #cbd8e8;
+      --peach-sticker: #f9e8dc;
+      --pink-sticker: #f6d5dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      position: fixed;
+      inset: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #e6ebf2;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lined Notebook Paper Texture */
+    .notebook-paper {
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(90deg, rgba(226, 152, 152, 0.25) 1px, transparent 1px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          var(--paper-line) 31px,
+          var(--paper-line) 32.5px
+        );
+      background-position: 28px 0, 0 18px;
+      background-size: 100% 100%, 100% 32.5px;
+      box-shadow:
+        0 20px 50px rgba(26, 54, 104, 0.14),
+        0 4px 12px rgba(26, 54, 104, 0.08),
+        inset 0 0 40px rgba(255, 255, 255, 0.65);
+    }
+
+    @media (min-width: 768px) {
+      .notebook-paper {
+        background-position: 56px 0, 0 24px;
+      }
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Slide Transition */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle & Slow Staggered Text Reveal Animation */
+    @keyframes gentleTextFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide.active .text-reveal {
+      opacity: 0;
+      animation: gentleTextFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.active .delay-1 { animation-delay: 0.2s; }
+    .slide.active .delay-2 { animation-delay: 0.55s; }
+    .slide.active .delay-3 { animation-delay: 0.95s; }
+    .slide.active .delay-4 { animation-delay: 1.35s; }
+
+    /* Typewriter Cursor for Slide 9 */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      font-weight: 700;
+      color: var(--navy);
+      animation: blinkCaret 0.75s step-end infinite;
+    }
+
+    /* Scrapbook Stickers & Cutout Shadows */
+    .sticker-shadow {
+      filter: drop-shadow(2px 4px 6px rgba(26, 54, 104, 0.16));
+    }
+
+    .photo-frame {
+      position: relative;
+      background: #fff;
+      padding: 6px;
+      border: 2px solid var(--navy);
+      box-shadow: 4px 6px 0px rgba(26, 54, 104, 0.18);
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.03) rotate(-1deg);
+      box-shadow: 6px 8px 0px rgba(26, 54, 104, 0.25);
+    }
+
+    .photo-frame img {
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.3s ease;
+    }
+
+    .photo-frame:hover img {
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* Newspaper texture heart cutout */
+    .newsprint-heart {
+      background-color: #efe5d5;
+      background-image: radial-gradient(#b5a792 0.65px, transparent 0.65px);
+      background-size: 6px 6px;
+    }
+
+    /* Floating & Sparkle Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes hatTiltFloat {
+      0%, 100% { transform: translateY(0px) rotate(-14deg); }
+      50% { transform: translateY(-6px) rotate(-10deg); }
+    }
+
+    @keyframes pulseSparkle {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-hat-tilt {
+      animation: hatTiltFloat 4.5s ease-in-out infinite;
+    }
+
+    .animate-sparkle {
+      animation: pulseSparkle 2.8s ease-in-out infinite;
+    }
+
+    .spin-disc {
+      animation: spinDisc 7s linear infinite;
+    }
+
+    .paused-disc {
+      animation-play-state: paused;
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .eq-bar {
+      width: 3px;
+      background-color: var(--navy);
+      border-radius: 99px;
+      height: 4px;
+    }
+
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite 0.1s; }
+
+    /* Custom Scrollbar inside long letter slides on small mobile */
+    .letter-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(26, 54, 104, 0.25);
+      border-radius: 99px;
+    }
+
+    /* Metallic 3D Heart Sheen */
+    .metallic-heart {
+      filter: drop-shadow(0 10px 16px rgba(26, 54, 104, 0.22));
+    }
+
+    /* Candle Flame Flicker & Smoke Animations */
+    @keyframes flameFlicker {
+      0%, 100% {
+        transform: scale(1) rotate(-2deg);
+        opacity: 0.96;
+      }
+      25% {
+        transform: scale(1.06, 0.94) rotate(2deg);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(0.95, 1.07) rotate(-1deg);
+        opacity: 0.92;
+      }
+      75% {
+        transform: scale(1.04, 0.97) rotate(3deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0.85;
+        transform: translateY(0px) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-22px) scale(1.5);
+      }
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameFlicker 1.2s ease-in-out infinite;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .candle-flame.blown-out {
+      animation: none;
+      opacity: 0;
+      transform: scale(0.1);
+    }
+
+    .candle-smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle-smoke.puff {
+      animation: smokeRise 1.1s ease-out forwards;
+    }
+
+    /* Lightweight Floating Blue & White Balloons Background */
+    @keyframes balloonFloatUp {
+      0% {
+        transform: translateY(110vh) translateX(0px) rotate(-3deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(45vh) translateX(14px) rotate(3deg);
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-25vh) translateX(-10px) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+
+    .bg-balloon {
+      position: absolute;
+      bottom: -120px;
+      will-change: transform, opacity;
+      animation: balloonFloatUp linear infinite;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="p-2.5 sm:p-5 select-none">
+
+  <!-- Background Floating Balloons Container (Behind scrapbook card, lightweight) -->
+  <div id="balloonBgContainer" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas (Strictly pointer-events-none so it never blocks clicks) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Hidden File Inputs for Customizing Photos & Custom MP3 Audio -->
+  <input type="file" id="photoUploader" accept="image/*" class="hidden" />
+  <input type="file" id="audioUploader" accept="audio/*" class="hidden" />
+
+  <!-- Native HTML5 Audio Player pointing directly to Rex Orange County - Hannah Montana MP3 -->
+  <audio id="bgMusic" src="Rex_Orange_County_-_Hannah_Montana_(mp3.pm).mp3" loop preload="auto"></audio>
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#1a3668] text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span id="toastIcon">✨</span>
+    <span id="toastText">Pesan notifikasi</span>
+  </div>
+
+  <!-- Top Bar: Slide Indicator & Music Widget -->
+  <header class="w-full max-w-4xl flex items-center justify-between gap-2 mb-2 sm:mb-3 px-1 relative z-30 flex-shrink-0">
+    <!-- Slide Pill Counter -->
+    <div class="flex items-center gap-1.5 sm:gap-2 bg-white/90 backdrop-blur-sm border border-[#1a3668]/20 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-[#1a3668] animate-pulse"></span>
+      <span class="text-[11px] sm:text-sm font-semibold tracking-wide text-[#1a3668]">
+        Halaman <span id="currentSlideNum">1</span> / 9
+      </span>
+      <span class="hidden sm:inline text-xs text-[#1a3668]/60">• 19 Des 2026</span>
+    </div>
+
+    <!-- Floating Audio / Music Player Pill -->
+    <div id="musicWidget" class="flex items-center gap-1.5 sm:gap-2 bg-white/95 backdrop-blur-sm border border-[#1a3668]/25 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full shadow-sm">
+      <!-- Vinyl Disc & Play/Pause Toggle -->
+      <button type="button" id="playPauseBtn" title="Putar / Jeda Musik" class="flex items-center gap-1.5 sm:gap-2 text-[#1a3668] hover:opacity-80 transition cursor-pointer pointer-events-auto focus:outline-none">
+        <div id="vinylDisc" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#1a3668] flex items-center justify-center text-white shadow-inner spin-disc paused-disc">
+          <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#f9e8dc] border border-[#1a3668]"></div>
+        </div>
+        <div class="text-left leading-tight">
+          <div id="musicTitle" class="text-[10px] sm:text-xs font-bold text-[#1a3668] max-w-[105px] sm:max-w-[195px] truncate">
+            Rex Orange County - Hannah Montana
+          </div>
+          <div id="musicStatus" class="text-[9px] sm:text-[10px] text-[#1a3668]/65">Klik untuk musik 🎵</div>
+        </div>
+      </button>
+
+      <!-- Equalizer Bars -->
+      <div id="eqContainer" class="hidden xs:flex sm:flex items-end gap-[2px] h-3.5 sm:h-4 px-0.5 pointer-events-none">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+
+      <!-- Select Local MP3 File Button -->
+      <button type="button" id="uploadSongBtn" title="Pilih file MP3 dari perangkat" class="text-[10px] sm:text-[11px] font-semibold bg-[#f9e8dc] hover:bg-[#f4d7c3] text-[#1a3668] px-2 py-1 sm:px-2.5 rounded-full border border-[#1a3668]/20 transition cursor-pointer pointer-events-auto">
+        + Lagu
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Scrapbook Presentation Stage (Locked to fit mobile screen height) -->
+  <main id="scrapbookStage" class="relative z-20 w-full max-w-4xl notebook-paper rounded-2xl sm:rounded-3xl border-2 border-[#1a3668]/20 flex-1 max-h-[calc(100dvh-64px)] sm:max-h-[600px] flex flex-col justify-between overflow-hidden">
+
+    <!-- Subtle Corner Binder Holes on Desktop -->
+    <div class="hidden md:flex flex-col justify-around h-full absolute left-4 top-0 bottom-0 py-10 pointer-events-none opacity-45 z-0">
+      <div class="w-4 h-4 rounded-full bg-[#dbe3ee] border border-[#1a3668]/25 shadow-inner"></div>
+      <div class="w-4 h-4 rounded-full bg-[#dbe3ee] border border-[#1a3668]/25 shadow-inner"></div>
+      <div class="w-4 h-4 rounded-full bg-[#dbe3ee] border border-[#1a3668]/25 shadow-inner"></div>
+      <div class="w-4 h-4 rounded-full bg-[#dbe3ee] border border-[#1a3668]/25 shadow-inner"></div>
+    </div>
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section id="slide-1" class="slide active flex-col items-center justify-center text-center flex-1 min-h-0 px-4 sm:px-14 py-3 sm:py-8 overflow-hidden">
+      <!-- Retro Browser Window Frame -->
+      <div class="w-full max-w-xl bg-white/85 backdrop-blur-[2px] border-2 border-[#1a3668] rounded-2xl shadow-[6px_6px_0px_#1a3668] overflow-hidden relative z-10">
+        <!-- Browser Top Bar ('___ 000') -->
+        <div class="flex items-center justify-between px-4 py-2 bg-[#f9e8dc] border-b-2 border-[#1a3668] pointer-events-none">
+          <div class="flex items-center gap-1.5 text-xs font-bold tracking-widest text-[#1a3668]">
+            <span>___</span>
+          </div>
+          <span class="font-handwriting text-base sm:text-lg font-bold text-[#1a3668] tracking-wider">19 . 12 . 2026</span>
+          <div class="flex items-center gap-1 text-xs font-bold text-[#1a3668]">
+            <span>000</span>
+          </div>
+        </div>
+
+        <!-- Browser Content -->
+        <div class="px-5 py-7 sm:py-14 relative flex flex-col items-center">
+          <!-- Sparkle Doodles (pointer-events-none) -->
+          <svg class="w-8 h-8 text-[#1a3668] absolute top-5 left-6 animate-sparkle pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+          <svg class="w-6 h-6 text-[#1a3668] absolute bottom-6 right-7 animate-sparkle pointer-events-none" style="animation-delay: 0.8s" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+          <svg class="w-5 h-5 text-[#1a3668]/70 absolute top-8 right-10 animate-float pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+
+          <span class="text-reveal delay-1 inline-block bg-[#f6d5dc] text-[#1a3668] text-[10px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-[#1a3668]/30 mb-3 sm:mb-4 pointer-events-none">
+            Special Edition • It's Your Day
+          </span>
+
+          <h1 class="text-reveal delay-2 font-serif-title text-4xl sm:text-7xl font-extrabold text-[#1a3668] tracking-tight leading-none mb-2 sm:mb-3 pointer-events-none">
+            Happy <span class="italic underline decoration-wavy decoration-[#f29cb0] decoration-2 underline-offset-8">Birthday</span>
+          </h1>
+
+          <p class="text-reveal delay-3 font-handwriting text-xl sm:text-3xl text-[#1a3668]/85 mt-1 sm:mt-2 mb-5 sm:mb-7 pointer-events-none">
+            Sebuah catatan kecil di hari spesialmu ♡
+          </p>
+
+          <button type="button" id="openCardBtn" class="text-reveal delay-4 relative z-30 pointer-events-auto group inline-flex items-center gap-2.5 bg-[#1a3668] hover:bg-[#26498a] active:scale-95 text-white font-semibold px-6 py-3 sm:px-7 sm:py-3.5 rounded-full shadow-[4px_4px_0px_#f6d5dc] hover:shadow-[2px_2px_0px_#f6d5dc] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer text-xs sm:text-base">
+            <span>Buka Kartu 💌</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: CALENDAR ==================== -->
+    <section id="slide-2" class="slide flex-col md:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12 flex-1 min-h-0 px-4 sm:px-14 py-3 sm:py-8 overflow-hidden">
+      <!-- Calendar Card -->
+      <div class="w-full max-w-[300px] sm:max-w-sm bg-white/90 border-2 border-[#1a3668] rounded-2xl p-3.5 sm:p-5 shadow-[6px_6px_0px_rgba(26,54,104,0.18)]">
+        <div class="flex items-baseline justify-between border-b-2 border-[#1a3668] pb-1.5 sm:pb-2 mb-2 sm:mb-3">
+          <span class="font-serif-title text-xl sm:text-3xl font-extrabold tracking-wide text-[#1a3668]">DECEMBER</span>
+          <span class="font-handwriting text-xl sm:text-2xl font-bold text-[#1a3668]">2026</span>
+        </div>
+
+        <!-- Days of Week -->
+        <div class="grid grid-cols-7 text-center text-[10px] sm:text-[11px] font-bold tracking-wider text-[#1a3668]/70 mb-1 sm:mb-2">
+          <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+        </div>
+
+        <!-- December 2026 Dates (Dec 1, 2026 is Tuesday, 31 days) -->
+        <div class="grid grid-cols-7 gap-y-1 sm:gap-y-2 text-center font-semibold text-xs sm:text-base text-[#1a3668]">
+          <span></span><span></span>
+          <span class="py-0.5 sm:py-1">1</span><span class="py-0.5 sm:py-1">2</span><span class="py-0.5 sm:py-1">3</span><span class="py-0.5 sm:py-1">4</span><span class="py-0.5 sm:py-1">5</span>
+          <span class="py-0.5 sm:py-1">6</span><span class="py-0.5 sm:py-1">7</span><span class="py-0.5 sm:py-1">8</span><span class="py-0.5 sm:py-1">9</span><span class="py-0.5 sm:py-1">10</span><span class="py-0.5 sm:py-1">11</span><span class="py-0.5 sm:py-1">12</span>
+          <span class="py-0.5 sm:py-1">13</span><span class="py-0.5 sm:py-1">14</span><span class="py-0.5 sm:py-1">15</span><span class="py-0.5 sm:py-1">16</span><span class="py-0.5 sm:py-1">17</span><span class="py-0.5 sm:py-1">18</span>
+          <!-- Highlighted 19 (Saturday) with Hand-Drawn Heart Circle -->
+          <span class="relative py-0.5 sm:py-1 font-extrabold text-[#1a3668] flex items-center justify-center">
+            <span class="relative z-10">19</span>
+            <svg class="w-9 h-9 sm:w-11 sm:h-11 absolute -inset-1.5 m-auto text-[#e15b7c] animate-pulse pointer-events-none" viewBox="0 0 60 60" fill="none">
+              <path d="M30 50 C12 38, 6 24, 15 14 C22 7, 29 13, 30 18 C31 13, 38 7, 45 14 C54 24, 48 38, 30 50 Z" stroke="#1a3668" stroke-width="2.5" stroke-linecap="round" fill="rgba(225, 91, 124, 0.25)"/>
+            </svg>
+          </span>
+          <span class="py-0.5 sm:py-1">20</span><span class="py-0.5 sm:py-1">21</span><span class="py-0.5 sm:py-1">22</span><span class="py-0.5 sm:py-1">23</span><span class="py-0.5 sm:py-1">24</span><span class="py-0.5 sm:py-1">25</span><span class="py-0.5 sm:py-1">26</span>
+          <span class="py-0.5 sm:py-1">27</span><span class="py-0.5 sm:py-1">28</span><span class="py-0.5 sm:py-1">29</span><span class="py-0.5 sm:py-1">30</span><span class="py-0.5 sm:py-1">31</span>
+        </div>
+      </div>
+
+      <!-- Right Side Title: IT'S YOUR DAY -->
+      <div class="text-center md:text-left relative max-w-xs">
+        <div class="text-reveal delay-1 inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-widest uppercase bg-[#f9e8dc] px-3 py-1 rounded-full border border-[#1a3668]/30 mb-1.5 sm:mb-3">
+          <span>★</span><span>19 Desember 2026</span><span>★</span>
+        </div>
+        <h2 class="text-reveal delay-2 font-serif-title text-3xl sm:text-6xl font-extrabold text-[#1a3668] leading-[1.05] tracking-tight">
+          IT'S <span class="md:hidden">YOUR </span><br class="hidden md:inline"/><span class="hidden md:inline">YOUR<br/></span>
+          <span class="inline-flex items-center gap-1.5 sm:gap-2">
+            DAY
+            <svg class="w-6 h-6 sm:w-9 sm:h-9 text-[#1a3668] animate-sparkle pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+          </span>
+        </h2>
+        <p class="text-reveal delay-3 font-handwriting text-lg sm:text-2xl text-[#1a3668]/80 mt-1.5 sm:mt-3 leading-snug">
+          Hari di mana dunia melihat bidadari yang cantik, baik, dan menggemaskan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: GREETING & DOODLES ==================== -->
+    <section id="slide-3" class="slide flex-col md:flex-row items-center justify-center gap-4 sm:gap-7 md:gap-10 flex-1 min-h-0 px-4 sm:px-14 py-3 sm:py-8 overflow-hidden">
+      <!-- Left Scrapbook Collage: Childhood Photo + Party Hat + Hand-drawn Cake -->
+      <div class="flex items-center justify-center gap-3 sm:gap-5 relative">
+        <!-- Childhood B&W Photo with Party Hat Sticker on Top -->
+        <div class="relative pt-8 sm:pt-10">
+          <!-- Party Hat SVG Sticker (Tilted slightly to the left) -->
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 absolute -top-1 left-2 sm:left-3 z-20 sticker-shadow animate-hat-tilt pointer-events-none" viewBox="0 0 100 100">
+            <polygon points="50,15 20,88 80,88" fill="#f9e8dc" stroke="#1a3668" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M35 52 Q50 45 65 52 M27 70 Q50 62 73 70 M43 34 Q50 30 57 34" stroke="#1a3668" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Pom-pom -->
+            <circle cx="50" cy="14" r="8" fill="#1a3668"/>
+            <path d="M50 2 L50 26 M38 14 L62 14 M41 5 L59 23 M59 5 L41 23" stroke="#1a3668" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <div class="photo-frame w-28 sm:w-36 rounded-lg -rotate-2" data-photo-target="photo-child-1" title="Klik untuk ganti foto masa kecil">
+            <img id="photo-child-1" src="1.jpeg" onerror="this.src='https://placehold.co/240x280/d9dde4/1a3668?text=My+Girl+%F0%9F%93%B7'" alt="Foto Masa Kecil" class="w-full h-28 sm:h-40 object-cover rounded" />
+            <span class="block text-center font-handwriting text-xs sm:text-sm font-bold text-[#1a3668] mt-1">My Beautiful Girl</span>
+          </div>
+        </div>
+
+        <!-- Hand-drawn Navy Birthday Cake with 2 Candles -->
+        <div class="bg-[#f9e8dc] p-2.5 sm:p-3.5 rounded-2xl border-2 border-[#1a3668] sticker-shadow rotate-3 pointer-events-none">
+          <svg class="w-22 h-26 sm:w-32 sm:h-36 text-[#1a3668]" viewBox="0 0 140 160" fill="none">
+            <!-- Flames -->
+            <path d="M52 28 C48 20, 52 12, 55 18 C58 12, 62 20, 56 28 Z" fill="#1a3668"/>
+            <path d="M84 26 C80 18, 84 10, 87 16 C90 10, 94 18, 88 26 Z" fill="#1a3668"/>
+            <!-- Candles -->
+            <rect x="51" y="30" width="7" height="24" rx="3" stroke="#1a3668" stroke-width="4"/>
+            <rect x="82" y="28" width="7" height="26" rx="3" stroke="#1a3668" stroke-width="4"/>
+            <!-- Cake Top & Cream Swirls -->
+            <ellipse cx="70" cy="64" rx="44" ry="14" stroke="#1a3668" stroke-width="4.5"/>
+            <path d="M26 64 L26 118 C26 132, 114 132, 114 118 L114 64" stroke="#1a3668" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Scalloped Frosting -->
+            <path d="M26 76 Q41 92 55 76 Q70 92 85 76 Q99 92 114 76" stroke="#1a3668" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M26 94 Q41 110 55 94 Q70 110 85 94 Q99 110 114 94" stroke="#1a3668" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Base Plate -->
+            <ellipse cx="70" cy="126" rx="54" ry="13" stroke="#1a3668" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Text Content -->
+      <div class="max-w-md text-center md:text-left px-2">
+        <div class="text-reveal delay-1 inline-flex items-center gap-1.5 font-handwriting text-xl sm:text-3xl font-bold text-[#1a3668] mb-1 sm:mb-2">
+          <span>My</span>
+          <span class="text-[#e15b7c]">♡</span>
+        </div>
+        <h3 class="text-reveal delay-2 font-serif-title text-xl sm:text-3xl font-bold text-[#1a3668] mb-2 sm:mb-3">
+          Haloo sayangku cintaku
+        </h3>
+        <p class="text-reveal delay-3 text-xs sm:text-base leading-relaxed text-[#1a3668]/90 font-medium">
+          Selamat ulang tahun sayang, selamat bertambah usia. makin tua aja nih di tanggal 19 Desember ini ♡
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MAKE A WISH (BLUE CAKE & PROXIMITY BLOW) ==================== -->
+    <section id="slide-4" class="slide flex-col items-center justify-center flex-1 min-h-0 px-4 sm:px-14 py-3 sm:py-6 overflow-hidden">
+      <div class="max-w-xl w-full bg-white/85 backdrop-blur-[2px] border-2 border-[#1a3668]/25 rounded-3xl p-4 sm:p-7 relative shadow-sm flex flex-col items-center text-center">
+        <!-- Decorative Top Tape -->
+        <div class="w-20 sm:w-24 h-5 sm:h-6 bg-[#dbeafe]/90 border border-[#1a3668]/25 -rotate-2 mx-auto -mt-6 sm:-mt-8 mb-2 sm:mb-3 rounded-sm shadow-xs pointer-events-none"></div>
+
+        <div class="text-reveal delay-1 flex items-center justify-center gap-2 mb-1">
+          <span class="font-serif-title text-xl sm:text-3xl font-extrabold text-[#1a3668]">Make A Wish! 🩵</span>
+        </div>
+
+        <p id="wishInstruction" class="text-reveal delay-2 text-[11px] sm:text-sm text-[#1a3668]/80 font-medium max-w-md mb-1.5 sm:mb-3">
+          Arahkan kursor (atau geser jari) mendekati setiap api lilin untuk meniupnya... ✨
+        </p>
+
+        <!-- Interactive Blue Birthday Cake SVG Container -->
+        <div id="cakeProximityArea" class="relative w-full max-w-[250px] sm:max-w-[360px] select-none touch-none py-0.5 sm:py-1">
+          <svg id="blueWishCakeSvg" class="w-full h-auto drop-shadow-md" viewBox="0 0 340 270" fill="none">
+            <defs>
+              <!-- Blue Cake Body Gradients -->
+              <linearGradient id="cakeBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#dbeafe"/>
+                <stop offset="35%" stop-color="#93c5fd"/>
+                <stop offset="70%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#93c5fd"/>
+              </linearGradient>
+              <linearGradient id="cakeTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#bfdbfe"/>
+              </linearGradient>
+              <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="50%" stop-color="#e0f2fe"/>
+                <stop offset="100%" stop-color="#bae6fd"/>
+              </linearGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                <stop offset="65%" stop-color="#fb923c" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Ice Blue Cake Plate -->
+            <ellipse cx="170" cy="236" rx="138" ry="22" fill="url(#plateGrad)" stroke="#1a3668" stroke-width="3.5"/>
+            <ellipse cx="170" cy="233" rx="116" ry="15" fill="none" stroke="#1a3668" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+            <!-- Cake Base Cylinder (Pastel & Sky Blue) -->
+            <path d="M68 134 L68 214 C68 232, 272 232, 272 214 L272 134 Z" fill="url(#cakeBodyGrad)" stroke="#1a3668" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- Decorative Blue Pearls / Beads around Bottom Rim -->
+            <g fill="#eff6ff" stroke="#1a3668" stroke-width="2.2">
+              <circle cx="80" cy="222" r="6.5"/>
+              <circle cx="98" cy="225" r="6.5"/>
+              <circle cx="116" cy="227" r="6.5"/>
+              <circle cx="134" cy="228" r="6.5"/>
+              <circle cx="152" cy="229" r="6.5"/>
+              <circle cx="170" cy="229" r="6.5"/>
+              <circle cx="188" cy="229" r="6.5"/>
+              <circle cx="206" cy="228" r="6.5"/>
+              <circle cx="224" cy="227" r="6.5"/>
+              <circle cx="242" cy="225" r="6.5"/>
+              <circle cx="260" cy="222" r="6.5"/>
+            </g>
+
+            <!-- Soft Blue Swag Ribbon & Bows on Cake Body -->
+            <path d="M68 178 Q102 198 136 178 Q170 198 204 178 Q238 198 272 178" stroke="#1a3668" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <circle cx="136" cy="178" r="4.5" fill="#1a3668"/>
+            <circle cx="204" cy="178" r="4.5" fill="#1a3668"/>
+
+            <!-- Cake Top Surface -->
+            <ellipse cx="170" cy="134" rx="102" ry="26" fill="url(#cakeTopGrad)" stroke="#1a3668" stroke-width="3.5"/>
+
+            <!-- Soft Blue Melting Frosting / Cream Drips -->
+            <path d="M68 134 C68 158, 86 164, 92 148 C98 136, 106 168, 118 168 C130 168, 132 144, 144 146 C155 148, 158 174, 170 174 C182 174, 185 148, 196 146 C208 144, 210 168, 222 168 C234 168, 242 136, 248 148 C254 164, 272 158, 272 134 C252 152, 88 152, 68 134 Z"
+                  fill="#eff6ff" stroke="#1a3668" stroke-width="3" stroke-linejoin="round"/>
+
+            <!-- Blue Sprinkles on Frosting -->
+            <g stroke-linecap="round" stroke-width="3">
+              <line x1="102" y1="126" x2="110" y2="123" stroke="#1a3668"/>
+              <line x1="132" y1="142" x2="140" y2="145" stroke="#3b82f6"/>
+              <line x1="165" y1="146" x2="175" y2="146" stroke="#1a3668"/>
+              <line x1="202" y1="143" x2="210" y2="139" stroke="#2563eb"/>
+              <line x1="232" y1="125" x2="240" y2="128" stroke="#1a3668"/>
+              <circle cx="122" cy="134" r="2.5" fill="#2563eb"/>
+              <circle cx="186" cy="136" r="2.5" fill="#1a3668"/>
+              <circle cx="218" cy="133" r="2.5" fill="#3b82f6"/>
+            </g>
+
+            <!-- ==================== 5 BLUE STRIPED CANDLES ==================== -->
+            <!-- Candle 1 (Light Blue - x=102) -->
+            <g class="wish-candle-group" data-candle-index="0">
+              <rect x="96" y="76" width="12" height="52" rx="4" fill="#bae6fd" stroke="#1a3668" stroke-width="2.8"/>
+              <path d="M96 88 L108 83 M96 101 L108 96 M96 114 L108 109" stroke="#1a3668" stroke-width="2.5"/>
+              <line x1="102" y1="76" x2="102" y2="69" stroke="#1a3668" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="flame-halo" cx="102" cy="54" r="18" fill="url(#flameGlow)"/>
+              <path class="candle-flame" id="flame-0" d="M102 36 C94 48, 94 61, 102 65 C110 61, 110 48, 102 36 Z" fill="#facc15" stroke="#ea580c" stroke-width="1.8"/>
+              <path class="candle-smoke" id="smoke-0" d="M102 64 Q96 54 103 44 Q108 35 100 26" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Candle 2 (Sky Blue - x=136) -->
+            <g class="wish-candle-group" data-candle-index="1">
+              <rect x="130" y="70" width="12" height="54" rx="4" fill="#60a5fa" stroke="#1a3668" stroke-width="2.8"/>
+              <path d="M130 82 L142 77 M130 96 L142 91 M130 110 L142 105" stroke="#eff6ff" stroke-width="2.5"/>
+              <line x1="136" y1="70" x2="136" y2="63" stroke="#1a3668" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="flame-halo" cx="136" cy="48" r="18" fill="url(#flameGlow)"/>
+              <path class="candle-flame" id="flame-1" d="M136 30 C128 42, 128 55, 136 59 C144 55, 144 42, 136 30 Z" fill="#facc15" stroke="#ea580c" stroke-width="1.8"/>
+              <path class="candle-smoke" id="smoke-1" d="M136 58 Q130 48 137 38 Q142 29 134 20" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Candle 3 (Deep Navy Blue - Center x=170) -->
+            <g class="wish-candle-group" data-candle-index="2">
+              <rect x="164" y="66" width="12" height="56" rx="4" fill="#1a3668" stroke="#1a3668" stroke-width="2.8"/>
+              <path d="M164 78 L176 73 M164 92 L176 87 M164 106 L176 101" stroke="#93c5fd" stroke-width="2.5"/>
+              <line x1="170" y1="66" x2="170" y2="59" stroke="#1a3668" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="flame-halo" cx="170" cy="44" r="18" fill="url(#flameGlow)"/>
+              <path class="candle-flame" id="flame-2" d="M170 26 C162 38, 162 51, 170 55 C178 51, 178 38, 170 26 Z" fill="#facc15" stroke="#ea580c" stroke-width="1.8"/>
+              <path class="candle-smoke" id="smoke-2" d="M170 54 Q164 44 171 34 Q176 25 168 16" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Candle 4 (Cobalt Blue - x=204) -->
+            <g class="wish-candle-group" data-candle-index="3">
+              <rect x="198" y="70" width="12" height="54" rx="4" fill="#2563eb" stroke="#1a3668" stroke-width="2.8"/>
+              <path d="M198 82 L210 77 M198 96 L210 91 M198 110 L210 105" stroke="#dbeafe" stroke-width="2.5"/>
+              <line x1="204" y1="70" x2="204" y2="63" stroke="#1a3668" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="flame-halo" cx="204" cy="48" r="18" fill="url(#flameGlow)"/>
+              <path class="candle-flame" id="flame-3" d="M204 30 C196 42, 196 55, 204 59 C212 55, 212 42, 204 30 Z" fill="#facc15" stroke="#ea580c" stroke-width="1.8"/>
+              <path class="candle-smoke" id="smoke-3" d="M204 58 Q198 48 205 38 Q210 29 202 20" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Candle 5 (Pastel Blue - x=238) -->
+            <g class="wish-candle-group" data-candle-index="4">
+              <rect x="232" y="76" width="12" height="52" rx="4" fill="#93c5fd" stroke="#1a3668" stroke-width="2.8"/>
+              <path d="M232 88 L244 83 M232 101 L244 96 M232 114 L244 109" stroke="#1a3668" stroke-width="2.5"/>
+              <line x1="238" y1="76" x2="238" y2="69" stroke="#1a3668" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="flame-halo" cx="238" cy="54" r="18" fill="url(#flameGlow)"/>
+              <path class="candle-flame" id="flame-4" d="M238 36 C230 48, 230 61, 238 65 C246 61, 246 48, 238 36 Z" fill="#facc15" stroke="#ea580c" stroke-width="1.8"/>
+              <path class="candle-smoke" id="smoke-4" d="M238 64 Q232 54 239 44 Q244 35 236 26" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Status & Relight Controls -->
+        <div class="mt-1.5 sm:mt-2 flex flex-col items-center gap-1.5 sm:gap-2.5">
+          <div id="candleCounterBadge" class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#eff6ff] border border-[#1a3668]/25 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold text-[#1a3668]">
+            <span>🕯️</span>
+            <span id="candleStatusText">Lilin menyala: 5 / 5</span>
+          </div>
+
+          <p id="wishSuccessMsg" class="hidden font-serif-title text-xs sm:text-base font-bold text-[#1a3668] bg-[#dbeafe]/80 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl border border-[#1a3668]/25">
+            Semoga semua harapanmu terwujud sayangg🩵✨
+          </p>
+
+          <button type="button" id="relightCandlesBtn" class="hidden relative z-30 pointer-events-auto bg-[#1a3668] hover:bg-[#274b8e] active:scale-95 text-white text-[11px] sm:text-sm font-semibold px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-sm transition cursor-pointer">
+            Nyalakan Ulang Lilin 🔄
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: APPRECIATION & CHILDHOOD FRAME ==================== -->
+    <section id="slide-5" class="slide flex-col md:flex-row items-center justify-center gap-3 sm:gap-7 md:gap-10 flex-1 min-h-0 px-4 sm:px-14 py-3 sm:py-8 overflow-hidden">
+      <!-- Geometric Corner Frame + Vintage B&W Childhood Photo -->
+      <div class="relative p-3 sm:p-5 flex items-center justify-center flex-shrink-0">
+        <!-- Top-Right Geometric Navy Lines & 4-Point Stars -->
+        <svg class="w-20 h-20 sm:w-28 sm:h-28 absolute top-0 right-0 text-[#1a3668] pointer-events-none" viewBox="0 0 120 120" fill="none">
+          <path d="M10 10 H95 L110 25 V110" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M18 18 H88 L102 32 V102" stroke="currentColor" stroke-width="2"/>
+          <path d="M78 32 L82 44 L94 48 L82 52 L78 64 L74 52 L62 48 L74 44 Z" fill="currentColor"/>
+          <path d="M95 16 L97 22 L103 24 L97 26 L95 32 L93 26 L87 24 L93 22 Z" fill="currentColor"/>
+        </svg>
+
+        <!-- Bottom-Right Geometric Navy Lines & 4-Point Stars -->
+        <svg class="w-20 h-20 sm:w-28 sm:h-28 absolute bottom-0 right-0 text-[#1a3668] pointer-events-none" viewBox="0 0 120 120" fill="none">
+          <path d="M10 110 H95 L110 95 V10" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M18 102 H88 L102 88 V18" stroke="currentColor" stroke-width="2"/>
+          <path d="M78 88 L82 76 L94 72 L82 68 L78 56 L74 68 L62 72 L74 76 Z" fill="currentColor"/>
+        </svg>
+
+        <div class="photo-frame w-28 sm:w-44 rounded-xl rotate-1 z-10" data-photo-target="photo-child-2" title="Klik untuk ganti foto">
+          <img id="photo-child-2" src="4.jpeg" onerror="this.src='https://placehold.co/260x320/d9dde4/1a3668?text=Us+%E2%9C%A8'" alt="Foto Masa Kecil 2" class="w-full h-28 sm:h-48 object-cover rounded-lg" />
+          <span class="block text-center font-handwriting text-xs sm:text-sm font-bold text-[#1a3668] mt-0.5 sm:mt-1">Us</span>
+        </div>
+      </div>
+
+      <!-- Appreciation Text -->
+      <div class="max-w-lg bg-white/80 p-3.5 sm:p-7 rounded-2xl border border-[#1a3668]/20">
+        <p class="text-reveal delay-1 text-[11.5px] sm:text-base leading-[1.65] sm:leading-[1.8] text-[#1a3668] font-medium">
+          Makasih ya sudah bertahan sejauh ini. Kamu hebat, sayang. Aku harap kamu selalu ingat kalau kamu itu berharga, pantas dapat banyak hal baik, dan punya banyak alasan untuk bangga sama dirimu sendiri. Aku bangga sama kamu, sama semua usahamu, sama keputusanmu, bahkan sama hal-hal yang belum sempat kamu capai sekarang. Jangan terlalu keras sama diri sendiri ya. Kalau capek, istirahat saja, aku selalu ada di sini buat kamu.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: PHOTOBOOTH STRIP & GRATITUDE ==================== -->
+    <section id="slide-6" class="slide flex-col md:flex-row items-center justify-center gap-3 sm:gap-6 md:gap-10 flex-1 min-h-0 px-4 sm:px-12 py-3 sm:py-6 overflow-hidden">
+      <!-- Left: Tilted Navy Blue 4-Frame Photobooth Strip -->
+      <div class="relative flex-shrink-0">
+        <!-- Wavy Pink & Blue Ribbons SVG Behind Strip -->
+        <svg class="w-24 h-24 sm:w-32 sm:h-32 absolute -top-4 -left-6 sm:-top-5 sm:-left-8 text-[#1a3668] pointer-events-none z-0" viewBox="0 0 120 120" fill="none">
+          <path d="M5 20 Q30 5, 45 25 T85 20" stroke="#f29cb0" stroke-width="3" fill="none"/>
+          <path d="M10 35 Q35 20, 50 40 T90 35" stroke="#1a3668" stroke-width="2.5" fill="none"/>
+          <path d="M0 50 Q25 35, 40 55 T80 50" stroke="#f29cb0" stroke-width="2.5" fill="none"/>
+        </svg>
+
+        <!-- Photobooth Strip Container (2x2 grid on mobile to fit fixed height cleanly, 1x4 vertical strip on desktop) -->
+        <div class="relative z-10 bg-[#1a3668] p-2 sm:p-2.5 rounded-lg shadow-xl -rotate-2 sm:-rotate-3 grid grid-cols-2 md:flex md:flex-col gap-1.5 sm:gap-2 w-48 md:w-40">
+          <div class="photo-frame !p-0 !border-0 overflow-hidden rounded-xs" data-photo-target="pb-1" title="Klik ganti foto 1">
+            <img id="pb-1" src="2.jpeg" onerror="this.src='https://placehold.co/240x150/cfd6e2/1a3668?text=Foto+1+%F0%9F%93%B8'" alt="Photobooth 1" class="w-full h-14 sm:h-20 object-cover" />
+          </div>
+          <div class="photo-frame !p-0 !border-0 overflow-hidden rounded-xs" data-photo-target="pb-2" title="Klik ganti foto 2">
+            <img id="pb-2" src="9.jpeg" onerror="this.src='https://placehold.co/240x150/dce2ec/1a3668?text=Foto+2+%E2%99%A1'" alt="Photobooth 2" class="w-full h-14 sm:h-20 object-cover" />
+          </div>
+          <div class="photo-frame !p-0 !border-0 overflow-hidden rounded-xs" data-photo-target="pb-3" title="Klik ganti foto 3">
+            <img id="pb-3" src="5.jpeg" onerror="this.src='https://placehold.co/240x150/cfd6e2/1a3668?text=Foto+3+%E2%9C%A8'" alt="Photobooth 3" class="w-full h-14 sm:h-20 object-cover" />
+          </div>
+          <div class="photo-frame !p-0 !border-0 overflow-hidden rounded-xs" data-photo-target="pb-4" title="Klik ganti foto 4">
+            <img id="pb-4" src="6.jpeg" onerror="this.src='https://placehold.co/240x150/dce2ec/1a3668?text=Foto+4+%F0%9F%92%8C'" alt="Photobooth 4" class="w-full h-14 sm:h-20 object-cover" />
+          </div>
+          <div class="col-span-2 text-center text-[10px] font-handwriting text-white/90 tracking-widest pointer-events-none">
+            19.12.26
+          </div>
+        </div>
+
+        <!-- Newspaper-texture Heart Stickers -->
+        <div class="newsprint-heart border border-[#1a3668] rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold text-[#1a3668] absolute -bottom-2.5 -right-3 sm:-bottom-3 sm:-right-4 rotate-12 shadow-sm z-20 pointer-events-none">
+          ♥ ♥ ♥
+        </div>
+      </div>
+
+      <!-- Right: Gratitude Text -->
+      <div class="max-w-lg bg-white/80 p-3.5 sm:p-6 rounded-2xl border border-[#1a3668]/20">
+        <p class="text-reveal delay-1 text-[11.5px] sm:text-[15.5px] leading-[1.6] sm:leading-[1.75] text-[#1a3668] font-medium mb-2 sm:mb-3">
+          Jangan lupa untuk berterimakasih pada dirimu sendiri, karena kamu sudah berusaha keras untuk menjadi versi terbaik dari dirimu. Aku juga mau bilang makasih buat kamu, karena kamu selalu ada buat aku, dan selalu bikin aku senyum.
+        </p>
+        <p class="text-reveal delay-2 text-[11.5px] sm:text-[15.5px] leading-[1.6] sm:leading-[1.75] text-[#1a3668] font-medium">
+          Aku bersyukur banget bisa kenal sama kamu, bisa sayang sama kamu, dan bisa jadi bagian dari hidupmu. Aku harap kita bisa terus bareng-bareng, saling dukung, dan saling sayang sampai tua nanti.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: APOLOGY & PROMISE ==================== -->
+    <section id="slide-7" class="slide flex-col items-center justify-center flex-1 min-h-0 px-4 sm:px-16 py-3 sm:py-8 overflow-hidden">
+      <div class="max-w-2xl w-full bg-white/85 border-2 border-[#1a3668]/25 rounded-3xl p-4 sm:p-9 relative">
+        <!-- Hand-drawn Ribbon Bow Sticker -->
+        <svg class="w-12 h-12 sm:w-16 sm:h-16 text-[#1a3668] absolute -top-5 left-5 sm:-top-7 sm:left-6 sticker-shadow pointer-events-none" viewBox="0 0 100 100" fill="none">
+          <path d="M50 45 C30 20, 10 35, 25 52 C35 60, 46 50, 50 45 Z" fill="#f6d5dc" stroke="#1a3668" stroke-width="4.5"/>
+          <path d="M50 45 C70 20, 90 35, 75 52 C65 60, 54 50, 50 45 Z" fill="#f6d5dc" stroke="#1a3668" stroke-width="4.5"/>
+          <path d="M46 48 L30 85 M54 48 L70 85" stroke="#1a3668" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="50" cy="46" r="6" fill="#1a3668"/>
+        </svg>
+
+        <!-- Halftone Star Sparkle -->
+        <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#1a3668] absolute -top-3.5 right-6 sm:-top-4 sm:right-7 animate-sparkle pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+        </svg>
+
+        <div class="mt-2 sm:mt-3 space-y-2.5 sm:space-y-4 text-xs sm:text-[16.5px] leading-[1.65] sm:leading-[1.8] text-[#1a3668] font-medium">
+          <p class="text-reveal delay-1">
+            Maaf ya kalo aku belum bisa jadi cowo yang terbaik buat kamu, belum paham gimana mau kamu, belum bisa peka sama semua hal yang kamu mau.
+          </p>
+          <p class="text-reveal delay-2">
+            Aku bakal terus berusaha untuk jadi yang terbaik buat kamu dan terus belajar untuk memahami kamu, <span class="italic font-semibold">I will always try to be better.</span>
+          </p>
+          <p class="text-reveal delay-3 font-serif-title text-xs sm:text-xl font-bold text-[#1a3668] bg-[#f9e8dc]/75 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-[#1a3668]/20">
+            But there's something you should know: I will always love you.<br/>
+            <span class="font-handwriting text-lg sm:text-3xl font-bold">Anytime, anywhere, now and forever. ♡</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SUPPORT SYSTEM ==================== -->
+    <section id="slide-8" class="slide flex-col items-center justify-center flex-1 min-h-0 px-4 sm:px-16 py-3 sm:py-8 overflow-hidden">
+      <div class="max-w-2xl w-full bg-white/85 border-2 border-[#1a3668]/25 rounded-3xl p-5 sm:p-10 text-center relative">
+        <div class="text-reveal delay-1 inline-flex items-center gap-2 bg-[#f9e8dc] px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase border border-[#1a3668]/20 mb-3 sm:mb-5">
+          <span>Safe Space</span><span>•</span><span>Always Here</span>
+        </div>
+
+        <p class="text-reveal delay-2 text-xs sm:text-[17px] leading-[1.7] sm:leading-[1.85] text-[#1a3668] font-medium mb-4 sm:mb-6">
+          Aku mau kamu tau kalau aku selalu ada buat kamu, kapanpun kamu butuh tempat untuk cerita, tempat untuk nangis, tempat untuk senyum, atau tempat untuk diam. Aku bakal selalu ada buat kamu, dan aku bakal selalu dukung semua hal yang bikin kamu bahagia.
+        </p>
+
+        <div class="text-reveal delay-3 pt-3 sm:pt-4 border-t border-dashed border-[#1a3668]/30">
+          <p class="font-serif-title italic text-base sm:text-2xl font-bold text-[#1a3668]">
+            "I love you, and I'll always be there for you."
+          </p>
+          <div class="text-xl sm:text-2xl text-[#e15b7c] mt-1.5 sm:mt-2 animate-bounce">♡</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: CLOSING ==================== -->
+    <section id="slide-9" class="slide flex-col items-center justify-center flex-1 min-h-0 px-4 sm:px-14 py-3 sm:py-8 relative overflow-hidden">
+      <div class="max-w-2xl w-full bg-white/85 border-2 border-[#1a3668] rounded-3xl p-4 sm:p-9 shadow-[6px_6px_0px_rgba(26,54,104,0.18)] relative">
+        <div id="slide9TypewriterBox" class="space-y-2 sm:space-y-3.5 text-[11px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.8] text-[#1a3668] font-medium pr-1 sm:pr-16">
+          <p class="typewriter-p min-h-[1.5em]" data-fulltext="aku ga tau harus bilang apa lagi, selain aku sayang kamu, aku bangga sama kamu, dan aku selalu doain yang terbaik buat kamu. semoga semua hal baik selalu ada buat kamu, semoga semua hal buruk menjauh dari kamu, dan semoga semua hal yang bikin kamu bahagia selalu ada di sekitar kamu."></p>
+          <p class="typewriter-p min-h-[1.5em]" data-fulltext="selalu bahagia ya sayangg, jangan pernah bosen untuk ngadu ke aku tentang apapun itu, jangan lupa makan, istirahat, olahraga, dan jangan lupa untuk selalu sayang sama diri sendiri, dan aku pengen kamu selalu inget itu."></p>
+          <p class="typewriter-p min-h-[1.5em]" data-fulltext="langitkan harapan dan impianmu setinggi mungkin, dan aku bakal selalu ada buat kamu untuk dukung semua hal yang bikin kamu bahagia."></p>
+          <p class="typewriter-p font-serif-title text-sm sm:text-2xl font-extrabold text-[#1a3668] pt-1 sm:pt-2 min-h-[1.5em]" data-fulltext="happy birthday, sayang. love u, always."></p>
+        </div>
+
+        <!-- Decorative Flourish + Celebrate Button -->
+        <div class="mt-3 sm:mt-6 flex flex-wrap items-center justify-between gap-2 sm:gap-4 pt-2.5 sm:pt-4 border-t border-[#1a3668]/20">
+          <div class="flex items-center gap-1.5 sm:gap-2 text-[#1a3668] pointer-events-none">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 animate-sparkle" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+            <span class="h-[2px] w-10 sm:w-14 bg-[#1a3668] rounded-full"></span>
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+          </div>
+
+          <button type="button" id="celebrateBtn" class="relative z-20 pointer-events-auto bg-[#1a3668] hover:bg-[#274b8e] active:scale-95 text-white text-[11px] sm:text-sm font-semibold px-4 py-2 sm:px-5 sm:py-2.5 rounded-full shadow-md transition cursor-pointer">
+            Rayakan Lagi 🎉
+          </button>
+        </div>
+
+        <!-- Glossy 3D Metallic Silver Twin Hearts on Bottom Right -->
+        <svg class="w-16 h-16 sm:w-28 sm:h-28 absolute -bottom-3 -right-2 sm:-bottom-5 sm:-right-5 metallic-heart animate-float pointer-events-none" viewBox="0 0 160 140">
+          <defs>
+            <linearGradient id="silverGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#cfd6e0"/>
+              <stop offset="70%" stop-color="#7c8798"/>
+              <stop offset="100%" stop-color="#e9eef5"/>
+            </linearGradient>
+            <linearGradient id="silverGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="45%" stop-color="#b8c2d1"/>
+              <stop offset="80%" stop-color="#687385"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+          <!-- Back Right Silver Heart -->
+          <path d="M105 95 C72 72, 62 46, 78 30 C90 18, 103 28, 105 38 C107 28, 120 18, 132 30 C148 46, 138 72, 105 95 Z"
+                fill="none" stroke="url(#silverGrad2)" stroke-width="13" stroke-linejoin="round"/>
+          <!-- Front Left Silver Heart -->
+          <path d="M62 118 C25 92, 14 62, 32 44 C46 30, 60 42, 62 53 C64 42, 78 30, 92 44 C110 62, 99 92, 62 118 Z"
+                fill="none" stroke="url(#silverGrad1)" stroke-width="14" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Controls inside Scrapbook -->
+    <footer class="relative z-30 pointer-events-auto flex-shrink-0 w-full px-3 sm:px-10 py-2.5 sm:py-4 bg-white/75 backdrop-blur-xs border-t border-[#1a3668]/15 flex items-center justify-between gap-2">
+      <button type="button" id="prevBtn" class="pointer-events-auto inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-[#1a3668] bg-white hover:bg-[#f9e8dc] active:scale-95 border border-[#1a3668]/25 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+        <span>←</span>
+        <span>Prev</span>
+      </button>
+
+      <!-- Progress Dots -->
+      <div id="dotsContainer" class="flex items-center gap-1 sm:gap-2"></div>
+
+      <button type="button" id="nextBtn" class="pointer-events-auto inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-[#1a3668] hover:bg-[#274c8f] active:scale-95 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer">
+        <span>Next</span>
+        <span>→</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /**
+       * =========================================================
+       * 1. SLIDE NAVIGATION & UI STATE (9 SLIDES)
+       * =========================================================
+       */
+      const totalSlides = 9;
+      let currentSlide = 1;
+
+      const currentSlideNumEl = document.getElementById('currentSlideNum');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const openCardBtn = document.getElementById('openCardBtn');
+      const celebrateBtn = document.getElementById('celebrateBtn');
+      const dotsContainer = document.getElementById('dotsContainer');
+      const scrapbookStage = document.getElementById('scrapbookStage');
+
+      // Generate 9 navigation dots
+      if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        for (let i = 1; i <= totalSlides; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Ke halaman ${i}`);
+          dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer pointer-events-auto bg-[#1a3668]/25 hover:bg-[#1a3668]/50';
+          dot.addEventListener('click', () => goToSlide(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateSlideUI() {
+        // Show only active slide
+        for (let i = 1; i <= totalSlides; i++) {
+          const slideEl = document.getElementById(`slide-${i}`);
+          if (slideEl) {
+            if (i === currentSlide) {
+              slideEl.classList.add('active');
+            } else {
+              slideEl.classList.remove('active');
+            }
+          }
+        }
+
+        // Update slide counter
+        if (currentSlideNumEl) {
+          currentSlideNumEl.textContent = String(currentSlide);
+        }
+
+        // Update Prev/Next button states
+        if (prevBtn) {
+          prevBtn.disabled = currentSlide === 1;
+        }
+        if (nextBtn) {
+          nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        // Update active dot styling
+        if (dotsContainer) {
+          const dots = dotsContainer.querySelectorAll('button');
+          dots.forEach((dot, idx) => {
+            if (idx + 1 === currentSlide) {
+              dot.className = 'w-6 h-2.5 rounded-full transition-all duration-300 cursor-pointer pointer-events-auto bg-[#1a3668]';
+            } else {
+              dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer pointer-events-auto bg-[#1a3668]/25 hover:bg-[#1a3668]/50';
+            }
+          });
+        }
+      }
+
+      function goToSlide(slideNumber) {
+        if (slideNumber < 1 || slideNumber > totalSlides) return;
+        currentSlide = slideNumber;
+        updateSlideUI();
+
+        // Trigger typewriter effect & celebratory confetti on closing slide
+        if (currentSlide === totalSlides) {
+          startSlide9Typewriter();
+          launchConfetti(90);
+        } else {
+          stopSlide9Typewriter();
+        }
+      }
+
+      /**
+       * =========================================================
+       * 1C. SLIDE 9 SEQUENTIAL TYPEWRITER EFFECT
+       * =========================================================
+       */
+      let typewriterTimer = null;
+
+      function stopSlide9Typewriter() {
+        if (typewriterTimer) {
+          clearTimeout(typewriterTimer);
+          typewriterTimer = null;
+        }
+        document.querySelectorAll('#slide9TypewriterBox .typewriter-p').forEach((p) => {
+          p.classList.remove('typing-cursor');
+        });
+      }
+
+      function startSlide9Typewriter() {
+        stopSlide9Typewriter();
+        const paragraphs = Array.from(document.querySelectorAll('#slide9TypewriterBox .typewriter-p'));
+        if (paragraphs.length === 0) return;
+
+        // Clear all paragraphs initially
+        paragraphs.forEach((p) => {
+          p.textContent = '';
+          p.classList.remove('typing-cursor');
+        });
+
+        let pIdx = 0;
+        let charIdx = 0;
+        const typingSpeedMs = 26; // Natural, readable typing pace per character
+        const paragraphPauseMs = 320; // Brief natural pause between paragraphs
+
+        function typeNextChar() {
+          if (currentSlide !== totalSlides || pIdx >= paragraphs.length) {
+            paragraphs.forEach((p) => p.classList.remove('typing-cursor'));
+            return;
+          }
+
+          const currentP = paragraphs[pIdx];
+          const fullText = currentP.getAttribute('data-fulltext') || '';
+
+          paragraphs.forEach((p, idx) => {
+            if (idx === pIdx) p.classList.add('typing-cursor');
+            else p.classList.remove('typing-cursor');
+          });
+
+          if (charIdx < fullText.length) {
+            currentP.textContent += fullText.charAt(charIdx);
+            charIdx++;
+            typewriterTimer = setTimeout(typeNextChar, typingSpeedMs);
+          } else {
+            pIdx++;
+            charIdx = 0;
+            if (pIdx < paragraphs.length) {
+              typewriterTimer = setTimeout(typeNextChar, paragraphPauseMs);
+            } else {
+              // Keep blinking cursor gently on the final signature line
+              currentP.classList.add('typing-cursor');
+            }
+          }
+        }
+
+        // Small initial delay after slide transition settles
+        typewriterTimer = setTimeout(typeNextChar, 350);
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          goToSlide(currentSlide + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentSlide > 1) {
+          goToSlide(currentSlide - 1);
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          prevSlide();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          nextSlide();
+        });
+      }
+
+      if (openCardBtn) {
+        openCardBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          safeStartMusic(true);
+          launchConfetti(70);
+          goToSlide(2);
+        });
+      }
+
+      if (celebrateBtn) {
+        celebrateBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          launchConfetti(130);
+          showToast('🎉', 'Happy Birthday sayang! Love u always ♡');
+        });
+      }
+
+      // Keyboard Left/Right Arrow Navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      // Touch Swipe Navigation on Scrapbook Stage (ignores cake proximity area)
+      let touchStartX = 0;
+      let touchStartY = 0;
+      if (scrapbookStage) {
+        scrapbookStage.addEventListener('touchstart', (e) => {
+          if (e.target.closest('#cakeProximityArea')) return;
+          touchStartX = e.changedTouches[0].screenX;
+          touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        scrapbookStage.addEventListener('touchend', (e) => {
+          if (e.target.closest('#cakeProximityArea') || !touchStartX) return;
+          const diffX = e.changedTouches[0].screenX - touchStartX;
+          const diffY = e.changedTouches[0].screenY - touchStartY;
+          if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY)) {
+            if (diffX < 0) nextSlide();
+            else prevSlide();
+          }
+          touchStartX = 0;
+          touchStartY = 0;
+        }, { passive: true });
+      }
+
+      /**
+       * =========================================================
+       * 1B. MAKE A WISH — PROXIMITY CANDLE BLOW (SLIDE 4)
+       * =========================================================
+       */
+      const cakeProximityArea = document.getElementById('cakeProximityArea');
+      const blueWishCakeSvg = document.getElementById('blueWishCakeSvg');
+      const flameElements = [
+        document.getElementById('flame-0'),
+        document.getElementById('flame-1'),
+        document.getElementById('flame-2'),
+        document.getElementById('flame-3'),
+        document.getElementById('flame-4')
+      ];
+      const haloElements = document.querySelectorAll('.flame-halo');
+      const smokeElements = [
+        document.getElementById('smoke-0'),
+        document.getElementById('smoke-1'),
+        document.getElementById('smoke-2'),
+        document.getElementById('smoke-3'),
+        document.getElementById('smoke-4')
+      ];
+      const candleStatusText = document.getElementById('candleStatusText');
+      const wishSuccessMsg = document.getElementById('wishSuccessMsg');
+      const relightCandlesBtn = document.getElementById('relightCandlesBtn');
+
+      const totalCandles = 5;
+      let blownCandles = [false, false, false, false, false];
+
+      function updateCandleCounterUI() {
+        const litCount = blownCandles.filter((isOut) => !isOut).length;
+        if (candleStatusText) {
+          candleStatusText.textContent = `Lilin menyala: ${litCount} / ${totalCandles}`;
+        }
+
+        if (litCount === 0) {
+          if (wishSuccessMsg) wishSuccessMsg.classList.remove('hidden');
+          if (relightCandlesBtn) relightCandlesBtn.classList.remove('hidden');
+        } else {
+          if (wishSuccessMsg) wishSuccessMsg.classList.add('hidden');
+          if (relightCandlesBtn) relightCandlesBtn.classList.add('hidden');
+        }
+      }
+
+      function extinguishCandle(index) {
+        if (blownCandles[index]) return;
+        blownCandles[index] = true;
+
+        const flame = flameElements[index];
+        const halo = haloElements[index];
+        const smoke = smokeElements[index];
+
+        if (flame) flame.classList.add('blown-out');
+        if (halo) halo.style.opacity = '0';
+        if (smoke) {
+          smoke.classList.remove('puff');
+          void smoke.offsetWidth; // trigger reflow for clean smoke animation
+          smoke.classList.add('puff');
+        }
+
+        updateCandleCounterUI();
+
+        // Check if all 5 candles are blown out
+        if (blownCandles.every(Boolean)) {
+          launchConfetti(140);
+          showToast('🩵', 'Semua lilin sudah ditiup! Semoga semua harapanmu terwujud Sayangg🩵✨');
+        }
+      }
+
+      function relightAllCandles() {
+        blownCandles = [false, false, false, false, false];
+        flameElements.forEach((flame) => {
+          if (flame) flame.classList.remove('blown-out');
+        });
+        haloElements.forEach((halo) => {
+          if (halo) halo.style.opacity = '1';
+        });
+        smokeElements.forEach((smoke) => {
+          if (smoke) smoke.classList.remove('puff');
+        });
+        updateCandleCounterUI();
+        showToast('🕯️', 'Semua lilin kembali menyala!');
+      }
+
+      function checkProximityToFlames(clientX, clientY) {
+        if (!blueWishCakeSvg) return;
+        const proximityRadius = 40; // pixels radius around each flame center
+
+        flameElements.forEach((flame, idx) => {
+          if (!flame || blownCandles[idx]) return;
+          const rect = flame.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return;
+
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const distance = Math.hypot(clientX - centerX, clientY - centerY);
+
+          if (distance <= proximityRadius) {
+            extinguishCandle(idx);
+          }
+        });
+      }
+
+      if (cakeProximityArea) {
+        // Blow out candles when mouse cursor moves close to each flame
+        cakeProximityArea.addEventListener('mousemove', (e) => {
+          checkProximityToFlames(e.clientX, e.clientY);
+        });
+
+        // Support touch drag on mobile screens
+        cakeProximityArea.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 0) {
+            checkProximityToFlames(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+      }
+
+      if (relightCandlesBtn) {
+        relightCandlesBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          relightAllCandles();
+        });
+      }
+
+      /**
+       * =========================================================
+       * 2. PHOTO UPLOAD CUSTOMIZATION (Slides 3, 5, 6)
+       * =========================================================
+       */
+      const photoUploader = document.getElementById('photoUploader');
+      let activePhotoImgId = null;
+
+      document.querySelectorAll('[data-photo-target]').forEach((frame) => {
+        frame.addEventListener('click', () => {
+          activePhotoImgId = frame.getAttribute('data-photo-target');
+          if (photoUploader) {
+            photoUploader.click();
+          }
+        });
+      });
+
+      if (photoUploader) {
+        photoUploader.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file || !activePhotoImgId) return;
+
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const targetImg = document.getElementById(activePhotoImgId);
+            if (targetImg) {
+              targetImg.src = event.target.result;
+              showToast('📸', 'Foto kenangan berhasil dipasang!');
+            }
+          };
+          reader.readAsDataURL(file);
+          photoUploader.value = '';
+        });
+      }
+
+      /**
+       * =========================================================
+       * 3. NATIVE HTML5 <AUDIO> PLAYER (Rex Orange County - Hannah Montana)
+       * =========================================================
+       */
+      const bgMusic = document.getElementById('bgMusic');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const vinylDisc = document.getElementById('vinylDisc');
+      const eqContainer = document.getElementById('eqContainer');
+      const musicTitle = document.getElementById('musicTitle');
+      const musicStatus = document.getElementById('musicStatus');
+      const uploadSongBtn = document.getElementById('uploadSongBtn');
+      const audioUploader = document.getElementById('audioUploader');
+
+      let isPlaying = false;
+
+      function setPlayingUI(active) {
+        isPlaying = active;
+        if (active) {
+          vinylDisc.classList.remove('paused-disc');
+          eqContainer.classList.add('playing');
+          musicStatus.textContent = 'Sedang diputar...';
+        } else {
+          vinylDisc.classList.add('paused-disc');
+          eqContainer.classList.remove('playing');
+          musicStatus.textContent = 'Dijeda';
+        }
+      }
+
+      function safeStartMusic(silentOnFail = false) {
+        if (!bgMusic) return;
+        try {
+          const playPromise = bgMusic.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                setPlayingUI(true);
+              })
+              .catch(() => {
+                setPlayingUI(false);
+                musicStatus.textContent = 'Klik "+ Lagu" pilih MP3';
+                if (!silentOnFail) {
+                  showToast('🎵', 'File MP3 lokal belum terbaca, klik "+ Lagu" untuk memilih file MP3-mu!');
+                }
+              });
+          }
+        } catch (err) {
+          setPlayingUI(false);
+          musicStatus.textContent = 'Klik "+ Lagu" pilih MP3';
+        }
+      }
+
+      function stopMusic() {
+        if (!bgMusic) return;
+        try {
+          bgMusic.pause();
+        } catch (err) {}
+        setPlayingUI(false);
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener('play', () => setPlayingUI(true));
+        bgMusic.addEventListener('pause', () => setPlayingUI(false));
+        bgMusic.addEventListener('error', () => {
+          setPlayingUI(false);
+          musicStatus.textContent = 'Klik "+ Lagu" pilih MP3';
+        });
+      }
+
+      if (playPauseBtn) {
+        playPauseBtn.addEventListener('click', () => {
+          if (isPlaying) {
+            stopMusic();
+          } else {
+            safeStartMusic(false);
+          }
+        });
+      }
+
+      if (uploadSongBtn && audioUploader) {
+        uploadSongBtn.addEventListener('click', () => {
+          audioUploader.click();
+        });
+
+        audioUploader.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file || !bgMusic) return;
+
+          bgMusic.pause();
+          const url = URL.createObjectURL(file);
+          bgMusic.src = url;
+          bgMusic.load();
+
+          const cleanName = file.name
+            .replace(/\.[^/.]+$/, '')
+            .replace(/_\(mp3\.pm\)/gi, '')
+            .replace(/_/g, ' ');
+          musicTitle.textContent = cleanName;
+
+          safeStartMusic(false);
+          showToast('🎶', `Memutar: ${cleanName}`);
+        });
+      }
+
+      /**
+       * =========================================================
+       * 4. TOAST NOTIFICATION HELPER
+       * =========================================================
+       */
+      const toastBox = document.getElementById('toastBox');
+      const toastIcon = document.getElementById('toastIcon');
+      const toastText = document.getElementById('toastText');
+      let toastTimeout = null;
+
+      function showToast(icon, message) {
+        if (!toastBox) return;
+        toastIcon.textContent = icon;
+        toastText.textContent = message;
+        toastBox.classList.remove('opacity-0', '-translate-y-2');
+        toastBox.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.remove('opacity-100', 'translate-y-0');
+          toastBox.classList.add('opacity-0', '-translate-y-2');
+        }, 2800);
+      }
+
+      /**
+       * =========================================================
+       * 5. SCRAPBOOK CONFETTI CANVAS EFFECT
+       * =========================================================
+       */
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const ctx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeConfetti() {
+        if (!confettiCanvas) return;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti(count = 80) {
+        if (!confettiCanvas || !ctx) return;
+        const colors = ['#1a3668', '#f29cb0', '#f9e8dc', '#7aa2e3', '#e15b7c'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 120,
+            w: 7 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 3,
+            vy: 2 + Math.random() * 3.5,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 8,
+            opacity: 1
+          });
+        }
+        if (!confettiAnimId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        if (!confettiCanvas || !ctx) return;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height * 0.75) {
+            p.opacity -= 0.02;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        confettiPieces = confettiPieces.filter((p) => p.opacity > 0 && p.y < confettiCanvas.height + 30);
+
+        if (confettiPieces.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimId = null;
+        }
+      }
+
+      /**
+       * =========================================================
+       * 6. LIGHTWEIGHT FLOATING BLUE & WHITE BALLOONS (BACKGROUND)
+       * =========================================================
+       */
+      function initFloatingBalloons() {
+        const container = document.getElementById('balloonBgContainer');
+        if (!container) return;
+
+        // Keep count modest (10 balloons) so animation stays silky smooth without lag
+        const balloonCount = 10;
+        const palette = [
+          { fill: '#ffffff', highlight: '#f8fafc', stroke: '#93c5fd' }, // Pure White
+          { fill: '#dbeafe', highlight: '#eff6ff', stroke: '#60a5fa' }, // Soft Baby Blue
+          { fill: '#93c5fd', highlight: '#dbeafe', stroke: '#2563eb' }, // Sky Blue
+          { fill: '#60a5fa', highlight: '#bfdbfe', stroke: '#1a3668' }, // Royal Sky Blue
+          { fill: '#f8fafc', highlight: '#ffffff', stroke: '#60a5fa' }  // Off-White
+        ];
+
+        container.innerHTML = '';
+
+        for (let i = 0; i < balloonCount; i++) {
+          const color = palette[i % palette.length];
+          const size = 34 + (i % 4) * 8; // 34px to 58px
+          const leftPos = 4 + ((i * 9.5) % 92); // Evenly spread across screen width
+          const duration = 16 + (i % 5) * 3.5; // Slow, gentle 16s - 30s rise
+          const delay = -(i * 2.7); // Staggered initial positions so balloons are already visible
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'bg-balloon';
+          wrapper.style.left = `${leftPos}%`;
+          wrapper.style.width = `${size}px`;
+          wrapper.style.animationDuration = `${duration}s`;
+          wrapper.style.animationDelay = `${delay}s`;
+
+          wrapper.innerHTML = `
+            <svg viewBox="0 0 60 95" fill="none" class="w-full h-auto drop-shadow-xs">
+              <!-- Balloon String -->
+              <path d="M30 56 Q26 68 31 78 T29 93" stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.75"/>
+              <!-- Balloon Knot -->
+              <polygon points="27,56 33,56 30,51" fill="${color.fill}" stroke="${color.stroke}" stroke-width="1.5"/>
+              <!-- Balloon Body -->
+              <ellipse cx="30" cy="27" rx="21" ry="25" fill="${color.fill}" stroke="${color.stroke}" stroke-width="1.8"/>
+              <!-- Soft Gloss Highlight -->
+              <ellipse cx="22" cy="18" rx="4.5" ry="9" transform="rotate(-22 22 18)" fill="${color.highlight}" opacity="0.85"/>
+            </svg>
+          `;
+
+          container.appendChild(wrapper);
+        }
+      }
+
+      // Initialize UI & lightweight background balloons on load
+      initFloatingBalloons();
+      updateSlideUI();
+    });
+  </script>
+</body>
+</html>
